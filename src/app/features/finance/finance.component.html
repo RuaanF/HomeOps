@@ -1,0 +1,43 @@
+<section class="finance" *ngIf="(finance$ | async) as finance; else loading">
+  <header>
+    <h2>Financial Snapshot</h2>
+    <p>Monitor budgets and spending at a glance.</p>
+  </header>
+
+  <div class="summary">
+    <div>
+      <span class="label">Income</span>
+      <span class="value">{{ finance.income | currency }}</span>
+    </div>
+    <div>
+      <span class="label">Expenses</span>
+      <span class="value">{{ finance.expenses | currency }}</span>
+    </div>
+    <div>
+      <span class="label">Net</span>
+      <span class="value net" [class.negative]="finance.expenses > finance.income">
+        {{ (finance.income - finance.expenses) | currency }}
+      </span>
+    </div>
+  </div>
+
+  <section class="categories">
+    <article class="category" *ngFor="let category of finance.summaries; trackBy: trackByCategory">
+      <header>
+        <h3>{{ category.category }}</h3>
+        <span>{{ percentage(category.spent, category.budget) }}%</span>
+      </header>
+      <div class="bar">
+        <div class="bar__fill" [style.width.%]="percentage(category.spent, category.budget)"></div>
+      </div>
+      <footer>
+        <span>Budget: {{ category.budget | currency }}</span>
+        <span>Spent: {{ category.spent | currency }}</span>
+      </footer>
+    </article>
+  </section>
+</section>
+
+<ng-template #loading>
+  <p class="loading">Loading finance data...</p>
+</ng-template>

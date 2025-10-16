@@ -1,0 +1,53 @@
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.settings > header h2 {
+  margin: 0;
+}
+
+.settings > header p {
+  margin: 0.5rem 0 0;
+  color: var(--text-muted);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 1rem;
+}
+
+.card header h3 {
+  margin: 0;
+}
+
+.card header p {
+  margin: 0.25rem 0 0;
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.actions button {
+  border-radius: 999px;
+  padding: 0.6rem 1.75rem;
+  border: none;
+  background: var(--accent);
+  color: #111827;
+  font-weight: 600;
+}
+
+.actions .current {
+  color: var(--text-muted);
+}

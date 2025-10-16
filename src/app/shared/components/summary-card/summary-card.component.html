@@ -1,0 +1,6 @@
+<section class="card">
+  <header class="card__header">{{ title }}</header>
+  <div class="card__value">{{ value }}</div>
+  <p class="card__description" *ngIf="description">{{ description }}</p>
+  <ng-content></ng-content>
+</section>

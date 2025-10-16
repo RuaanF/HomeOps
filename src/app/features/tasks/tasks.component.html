@@ -1,0 +1,91 @@
+<section class="tasks">
+  <header class="tasks__header">
+    <h2>Task Planner</h2>
+    <p>Organize your commitments across every domain.</p>
+  </header>
+
+  <div class="tasks__content">
+    <aside class="tasks__form">
+      <form [formGroup]="taskForm" (ngSubmit)="saveTask()">
+        <label>
+          Title
+          <input type="text" formControlName="title" placeholder="Task title" />
+        </label>
+
+        <label>
+          Domain
+          <select formControlName="domain">
+            <option *ngFor="let domain of domains" [ngValue]="domain" [disabled]="domain === 'All'">
+              {{ domain }}
+            </option>
+          </select>
+        </label>
+
+        <label>
+          Priority
+          <select formControlName="priority">
+            <option *ngFor="let priority of priorityOptions" [value]="priority">
+              {{ priority }}
+            </option>
+          </select>
+        </label>
+
+        <label>
+          Due date
+          <input type="date" formControlName="dueDate" />
+        </label>
+
+        <label>
+          Status
+          <select formControlName="status">
+            <option *ngFor="let status of statusOptions" [value]="status">
+              {{ status }}
+            </option>
+          </select>
+        </label>
+
+        <div class="form__actions">
+          <button type="submit" class="primary">{{ isEditing ? 'Update Task' : 'Add Task' }}</button>
+          <button type="button" class="ghost" (click)="cancelEdit()" *ngIf="isEditing">Cancel</button>
+        </div>
+      </form>
+    </aside>
+
+    <section class="tasks__list">
+      <nav class="filter">
+        <button
+          *ngFor="let domain of domains"
+          [class.active]="selectedDomain() === domain"
+          (click)="selectDomain(domain)">
+          {{ domain }}
+        </button>
+      </nav>
+
+      <div class="list" *ngIf="filteredTasks().length; else empty">
+        <article class="item" *ngFor="let task of filteredTasks()">
+          <header>
+            <h3>{{ task.title }}</h3>
+            <span class="status">{{ task.status }}</span>
+          </header>
+          <p class="meta">{{ task.domain }} · {{ task.priority }} · Due {{ task.dueDate | date }}</p>
+          <div class="actions">
+            <button type="button" (click)="startEdit(task)">Edit</button>
+            <button type="button" (click)="removeTask(task.id)">Delete</button>
+            <div class="status-actions">
+              <button
+                type="button"
+                *ngFor="let status of statusOptions"
+                [disabled]="task.status === status"
+                (click)="updateStatus(task, status)">
+                {{ status }}
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <ng-template #empty>
+        <p class="empty">No tasks yet. Add one using the form.</p>
+      </ng-template>
+    </section>
+  </div>
+</section>
