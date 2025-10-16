@@ -1,0 +1,25 @@
+.ring {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--accent) 50%, var(--surface-muted) 0);
+}
+
+.ring__value {
+  background-color: var(--surface);
+  border-radius: 50%;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ring__label {
+  margin-top: 0.5rem;
+  text-align: center;
+  color: var(--text-muted);
+}

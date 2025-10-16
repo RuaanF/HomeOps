@@ -1,0 +1,33 @@
+<section class="fitness" *ngIf="(summary$ | async) as summary">
+  <header>
+    <h2>Fitness Momentum</h2>
+    <p>Track streaks and keep your weekly goal in view.</p>
+  </header>
+
+  <div class="fitness__content">
+    <app-progress-ring
+      [value]="summary.workoutsCompleted"
+      [max]="summary.weeklyGoal"
+      label="Weekly goal"
+    ></app-progress-ring>
+
+    <div class="metrics">
+      <div>
+        <span class="label">Workouts Completed</span>
+        <span class="value">{{ summary.workoutsCompleted }}</span>
+      </div>
+      <div>
+        <span class="label">Weekly Goal</span>
+        <span class="value">{{ summary.weeklyGoal }}</span>
+      </div>
+      <div>
+        <span class="label">Streak</span>
+        <span class="value">{{ summary.streak }} days</span>
+      </div>
+      <div class="actions">
+        <button type="button" (click)="logWorkout()">Log Workout</button>
+        <button type="button" class="ghost" (click)="resetWeek()">Reset Week</button>
+      </div>
+    </div>
+  </div>
+</section>

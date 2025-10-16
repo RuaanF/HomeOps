@@ -1,0 +1,4 @@
+<div class="ring" [style.background]="'conic-gradient(var(--accent) ' + percentage + '%, var(--surface-muted) ' + percentage + '%)'">
+  <span class="ring__value">{{ percentage }}%</span>
+</div>
+<p class="ring__label" *ngIf="label">{{ label }}</p>

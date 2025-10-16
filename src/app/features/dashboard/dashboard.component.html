@@ -1,0 +1,56 @@
+<section class="grid">
+  <app-summary-card
+    title="Tasks Due"
+    [value]="dueSoonCount() + ''"
+    description="Tasks needing attention in the next 48 hours"
+  ></app-summary-card>
+
+  <ng-container *ngIf="(fitness$ | async) as fitness">
+    <app-summary-card
+      title="Fitness Progress"
+      [value]="fitness.workoutsCompleted + '/' + fitness.weeklyGoal"
+      description="Weekly workouts completed"
+    >
+      <app-progress-ring
+        [value]="fitness.workoutsCompleted"
+        [max]="fitness.weeklyGoal"
+      ></app-progress-ring>
+    </app-summary-card>
+  </ng-container>
+
+  <ng-container *ngIf="(finance$ | async) as finance">
+    <app-summary-card
+      title="Budget Health"
+      [value]="'$' + finance.income.toLocaleString()"
+      description="Monthly income vs expenses"
+    >
+      <div class="finance-details">
+        <span>Expenses: ${{ totalSpent(finance) | number:'1.0-0' }}</span>
+        <span>Net: ${{ (finance.income - finance.expenses) | number:'1.0-0' }}</span>
+      </div>
+    </app-summary-card>
+  </ng-container>
+
+  <app-summary-card
+    title="Completion"
+    [value]="completedRatio() + '%'"
+    description="Tasks completed across all domains"
+  ></app-summary-card>
+</section>
+
+<section class="list" *ngIf="tasks() as tasks">
+  <h2>Today&apos;s Focus</h2>
+  <div class="list__items" *ngIf="tasks.length; else emptyTasks">
+    <article class="task" *ngFor="let task of tasks | slice:0:4">
+      <div class="task__title">{{ task.title }}</div>
+      <div class="task__meta">
+        <span>{{ task.domain }}</span>
+        <span>{{ task.priority }}</span>
+        <span>Due {{ task.dueDate | date }}</span>
+      </div>
+    </article>
+  </div>
+  <ng-template #emptyTasks>
+    <p class="empty">No tasks yet. Add your first task from the Tasks tab.</p>
+  </ng-template>
+</section>
