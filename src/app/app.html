@@ -1,10 +1,50 @@
 <div class="layout">
   <header class="layout__header">
-    <h1 class="layout__title">HomeOps</h1>
-    <p class="layout__subtitle">Your personal operations command center</p>
+    <div class="layout__branding">
+      <h1 class="layout__title">HomeOps</h1>
+      <p class="layout__subtitle">Your personal operations command center</p>
+    </div>
+
+    <div class="layout__account">
+      <ng-container *ngIf="user(); else signInBlock">
+        <img
+          *ngIf="user()?.photoURL as avatar"
+          [src]="avatar"
+          [attr.alt]="user()?.displayName ?? 'Account avatar'"
+          class="layout__avatar"
+          width="40"
+          height="40"
+        />
+        <div class="layout__user-details">
+          <span class="layout__user-name">{{ user()?.displayName ?? 'Signed in' }}</span>
+          <span class="layout__user-email" *ngIf="user()?.email">{{ user()?.email }}</span>
+        </div>
+        <button
+          type="button"
+          class="layout__account-action"
+          (click)="signOut()"
+          [disabled]="authLoading()"
+        >
+          Sign out
+        </button>
+      </ng-container>
+
+      <ng-template #signInBlock>
+        <button
+          type="button"
+          class="layout__account-action layout__account-action--primary"
+          (click)="signInWithGoogle()"
+          [disabled]="authLoading()"
+        >
+          Sign in with Google
+        </button>
+      </ng-template>
+    </div>
   </header>
 
-  <app-nav-tabs [tabs]="tabs"></app-nav-tabs>
+  <p *ngIf="authError()" class="layout__auth-error" role="alert">{{ authError() }}</p>
+
+  <app-nav-tabs *ngIf="user()" [tabs]="tabs"></app-nav-tabs>
 
   <main class="layout__content">
     <router-outlet></router-outlet>

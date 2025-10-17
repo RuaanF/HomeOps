@@ -1,0 +1,13 @@
+<section class="login">
+  <h2>Sign in to HomeOps</h2>
+  <p class="login__description">
+    Connect your Google account to access your personalized dashboard, manage tasks, and keep your life organized.
+  </p>
+
+  <button type="button" class="login__button" (click)="signInWithGoogle()" [disabled]="loading()">
+    <span aria-hidden="true">🔐</span>
+    <span>Sign in with Google</span>
+  </button>
+
+  <p *ngIf="errorMessage()" class="login__error" role="alert">{{ errorMessage() }}</p>
+</section>
