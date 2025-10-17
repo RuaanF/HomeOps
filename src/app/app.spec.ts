@@ -1,13 +1,25 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
+import { signal } from '@angular/core';
 
 import { App } from './app';
+import { AuthService } from './core/services/auth.service';
 
 describe('App', () => {
+  let authServiceStub: AuthService;
+
   beforeEach(async () => {
+    authServiceStub = {
+      user$: of(null),
+      loading: signal(false),
+      signInWithGoogle: jasmine.createSpy('signInWithGoogle'),
+      signOut: jasmine.createSpy('signOut')
+    } as unknown as AuthService;
+
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([])]
+      providers: [provideRouter([]), { provide: AuthService, useValue: authServiceStub }]
     }).compileComponents();
   });
 

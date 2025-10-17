@@ -14,9 +14,17 @@
 
 .layout__header {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.layout__branding {
+  display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  margin-bottom: 1.5rem;
 }
 
 .layout__title {
@@ -30,6 +38,74 @@
   color: var(--text-muted);
 }
 
+.layout__account {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface);
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  box-shadow: 0 0.75rem 2rem rgba(15, 23, 42, 0.15);
+}
+
+.layout__avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.2);
+}
+
+.layout__user-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.layout__user-name {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.layout__user-email {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.layout__account-action {
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: var(--surface-muted);
+  color: var(--text-primary);
+}
+
+.layout__account-action:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0.75rem 1.5rem rgba(15, 23, 42, 0.15);
+}
+
+.layout__account-action:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.layout__account-action--primary {
+  background: linear-gradient(135deg, #4285f4, #34a853);
+  color: #fff;
+}
+
+.layout__auth-error {
+  margin: -0.5rem 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--danger, #dc2626);
+  font-weight: 500;
+}
+
 .layout__content {
   padding: 2rem 0;
 }
@@ -41,5 +117,10 @@
 
   .layout__title {
     font-size: 1.5rem;
+  }
+
+  .layout__account {
+    width: 100%;
+    justify-content: space-between;
   }
 }
